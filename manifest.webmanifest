@@ -1,0 +1,14 @@
+{
+  "name": "STE Ready",
+  "short_name": "STE Ready",
+  "description": "Grade 6 to Grade 7 STE entrance exam reviewer: practice, mock exams and progress tracking.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F8F6",
+  "theme_color": "#0B5D5E",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
