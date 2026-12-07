@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var STE_VERSION = 'v1.00.00';
+  var STE_VERSION = 'v1.00.01';
   var GEMINI_MODEL = 'gemini-3.1-flash-lite';
   var STORE = 'steready-v1';
   var B = window.STEBank;
@@ -46,6 +46,7 @@
     if (name === 'practice') renderPractice();
     if (name === 'mock') renderMock();
     if (name === 'progress') renderProgress();
+    if (name === 'history') renderHistory();
     if (name === 'profile') renderProfile();
     window.scrollTo(0, 0);
   }
@@ -344,7 +345,7 @@
     });
     var secs = Math.round((Date.now() - q.started) / 1000);
     S.history.unshift({ ts: Date.now(), mode: q.mode, title: q.title, total: q.qs.length, correct: correct, secs: secs });
-    if (S.history.length > 60) S.history.length = 60;
+    if (S.history.length > 500) S.history.length = 500;
     save();
     lastResult = { quiz: q, correct: correct, byArea: byArea };
     quiz = null;
@@ -406,6 +407,17 @@
     }).join('') : '<p class="empty">Answer a few more questions to see your weak spots.</p>';
     $('reviewCount').textContent = S.mistakes.length;
     $('reviewStart').disabled = !S.mistakes.length;
+  }
+  /* ---------- HISTORY ---------- */
+  function renderHistory() {
+    var tgt = lvl().target, h = S.history;
+    $('historySummary').textContent = h.length ? h.length + ' exam' + (h.length > 1 ? 's' : '') + ' taken. Green means you reached the ' + tgt + '% target.' : '';
+    $('historyList').innerHTML = h.length ? h.map(function (x) {
+      var d = new Date(x.ts), p = pct(x.correct, x.total), m = Math.floor((x.secs || 0) / 60), s = (x.secs || 0) % 60;
+      var kind = x.mode === 'mock' ? 'Mock exam' : x.mode === 'review' ? 'Mistake review' : 'Practice';
+      return '<div class="card hist-card"><div class="hist-row"><span><b>' + esc(x.title) + '</b><br><small class="muted">' + kind + ' - ' + d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' - ' + m + 'm ' + s + 's</small></span>' +
+        '<b class="' + (p >= tgt ? 'ok' : 'no') + '">' + x.correct + '/' + x.total + '<br>' + p + '%</b></div></div>';
+    }).join('') : '<p class="empty">No exams yet. Finish a practice set or mock exam and it will show up here.</p>';
   }
   function startReview() {
     if (!S.mistakes.length) { toast('No saved mistakes'); return; }

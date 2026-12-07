@@ -14,6 +14,7 @@
 
   <header class="topbar">
     <div class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"><span>STE Ready</span><small id="versionTag"></small></div>
+    <button id="historyBtn" class="chip" type="button" data-go="history" aria-label="History">History</button>
     <button id="levelChip" class="chip" type="button" aria-label="Change exam type"></button>
   </header>
 
@@ -119,6 +120,13 @@
         <button type="button" data-f="flag">Flagged</button>
       </div>
       <div id="resultReview"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="screen-history" class="screen" hidden>
+      <h1 class="screen-title">History</h1>
+      <p class="muted small" id="historySummary"></p>
+      <div id="historyList"></div>
     </section>
 
     <!-- PROGRESS -->

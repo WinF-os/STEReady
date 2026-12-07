@@ -169,3 +169,8 @@ a { color: var(--primary); }
 .spinner { width: 28px; height: 28px; border: 3px solid var(--primary-tint); border-top-color: var(--primary); border-radius: 50%; animation: spin .8s linear infinite; margin: 20px auto; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .quiz-progress > div { transition: none; } .spinner { animation-duration: 2s; } }
+.topbar .chip + .chip { margin-left: 6px; }
+.topbar { gap: 6px; } .brand { margin-right: auto; }
+.hist-card { padding: 4px 14px; margin-bottom: 10px; }
+.hist-card .hist-row { border-bottom: 0; align-items: center; }
+.hist-card .hist-row > b { text-align: right; } .hist-row b.ok { color: var(--success); } .hist-row b.no { color: var(--danger); }
