@@ -1,5 +1,5 @@
 // Keep in sync with STE_VERSION in app.js
-const CACHE_NAME = 'steready-v1.00.01';
+const CACHE_NAME = 'steready-v1.00.02';
 const CORE_ASSETS = ['./', './index.html', './style.css', './bank.js', './bank-science.js', './bank-english.js', './bank-filipino.js', './bank-math.js', './bank-abstract.js', './app.js', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', event => {
